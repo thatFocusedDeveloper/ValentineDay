@@ -1,0 +1,425 @@
+/* CSS Variables */
+:root {
+    --pink-light: #ffe6f0;
+    --pink-medium: #ff9ec4;
+    --pink-dark: #ff4d94;
+    --pink-deep: #e91e63;
+    --red-heart: #ff1744;
+    --cream: #fff5f8;
+    --text-dark: #5c2a3e;
+    --shadow-pink: rgba(255, 77, 148, 0.3);
+    --gradient-romantic: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9ec4 100%);
+    --gradient-deep: linear-gradient(135deg, #ff9ec4 0%, #ff6b9d 50%, #ff4d94 100%);
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+    background: var(--gradient-romantic);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 8s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Main Container */
+.main-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 60px;
+    border-radius: 30px;
+    box-shadow: 
+        0 20px 60px var(--shadow-pink),
+        0 0 0 4px var(--pink-medium),
+        inset 0 0 30px rgba(255, 182, 193, 0.3);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    max-width: 90vw;
+    animation: containerPulse 3s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes containerPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 20px 60px var(--shadow-pink),
+            0 0 0 4px var(--pink-medium),
+            inset 0 0 30px rgba(255, 182, 193, 0.3);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 
+            0 25px 70px var(--shadow-pink),
+            0 0 0 6px var(--pink-dark),
+            inset 0 0 40px rgba(255, 182, 193, 0.4);
+    }
+}
+
+/* Envelope Decoration */
+.envelope {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.heart-seal {
+    font-size: 40px;
+    animation: heartBeat 1s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+}
+
+/* Cute Bear */
+.cute-bear {
+    margin-bottom: 20px;
+}
+
+.bear-gif {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 20px;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+/* Question Text */
+.question {
+    font-family: 'Caveat', cursive;
+    font-size: 3.5rem;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.5);
+    animation: textWiggle 2s ease-in-out infinite;
+}
+
+@keyframes textWiggle {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 100px;
+    position: relative;
+    padding: 20px;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 45px;
+    font-size: 1.3rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* Yes Button */
+.yes-btn {
+    background: var(--gradient-deep);
+    color: white;
+    box-shadow: 
+        0 8px 25px rgba(255, 77, 148, 0.4),
+        0 0 0 3px rgba(255, 158, 196, 0.5);
+}
+
+.yes-btn:hover {
+    transform: scale(1.15) translateY(-5px);
+    box-shadow: 
+        0 15px 35px rgba(255, 77, 148, 0.5),
+        0 0 0 5px rgba(255, 158, 196, 0.7);
+}
+
+/* No Button */
+.no-btn {
+    background: linear-gradient(135deg, #aaa 0%, #888 100%);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.no-btn:hover {
+    background: linear-gradient(135deg, #999 0%, #777 100%);
+}
+
+.no-btn.escaping {
+    transition: all 0.2s ease-out !important;
+}
+
+/* Hint Text */
+.hint {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: var(--pink-dark);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Hidden Class */
+.hidden {
+    display: none !important;
+}
+
+/* Result Container */
+.result-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-romantic);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Celebration Hearts */
+.celebration-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.celebration-heart {
+    position: absolute;
+    font-size: 30px;
+    animation: celebrationFloat 4s ease-out forwards;
+}
+
+@keyframes celebrationFloat {
+    0% {
+        transform: translateY(0) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Success Content */
+.success-content {
+    text-align: center;
+    z-index: 10;
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.cute-bear-success {
+    margin-bottom: 20px;
+}
+
+.bear-gif-success {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 20px;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.15));
+}
+
+.success-text {
+    font-family: 'Caveat', cursive;
+    font-size: 4.5rem;
+    color: var(--pink-deep);
+    text-shadow: 
+        3px 3px 6px rgba(255, 77, 148, 0.3),
+        0 0 30px rgba(255, 77, 148, 0.2);
+    margin-bottom: 15px;
+    animation: successPulse 1s ease-in-out infinite;
+}
+
+@keyframes successPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.love-message {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Heart Animation */
+.heart-animation {
+    margin: 20px 0;
+}
+
+.mega-heart {
+    font-size: 80px;
+    display: inline-block;
+    animation: megaHeartBeat 0.8s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(255, 23, 68, 0.5));
+}
+
+@keyframes megaHeartBeat {
+    0%, 100% { transform: scale(1) rotate(-5deg); }
+    25% { transform: scale(1.3) rotate(5deg); }
+    50% { transform: scale(1) rotate(-5deg); }
+    75% { transform: scale(1.2) rotate(5deg); }
+}
+
+.footer-text {
+    font-size: 1.3rem;
+    color: var(--pink-dark);
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .main-container {
+        padding: 30px 25px;
+        margin: 20px;
+    }
+
+    .question {
+        font-size: 2.5rem;
+    }
+
+    .bear-gif {
+        width: 140px;
+        height: 140px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+
+    .button-container {
+        gap: 20px;
+    }
+
+    .success-text {
+        font-size: 3rem;
+    }
+
+    .love-message {
+        font-size: 1.2rem;
+    }
+
+    .mega-heart {
+        font-size: 60px;
+    }
+
+    .bear-gif-success {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* Extra sparkle effects */
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+.sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: sparkle 0.6s ease-out forwards;
+    font-size: 20px;
+}
